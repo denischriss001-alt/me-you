@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Denis ❤️ Jackline | Forever Cinema Love</title>
+
+<style>
+
+/* =========================
+RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(to bottom,#000,#12000a,#1a0012,#000);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* =========================
+NAKSHI PREMIUM BACKGROUND
+========================= */
+
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:
+    radial-gradient(circle at top left, rgba(255,0,120,0.18), transparent 40%),
+    radial-gradient(circle at bottom right, rgba(255,0,180,0.14), transparent 45%),
+    radial-gradient(circle at center, rgba(255,255,255,0.03), transparent 60%);
+    z-index:-1;
+}
+
+/* =========================
+INTRO CINEMA
+========================= */
+
+#intro{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:9999;
+    background:black;
+}
+
+#intro img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    filter:brightness(40%);
+}
+
+#intro h1{
+    position:absolute;
+    bottom:18%;
+    width:100%;
+    text-align:center;
+    font-size:50px;
+    color:#ff4d88;
+    text-shadow:0 0 40px #ff4d88;
+    animation:zoom 2s ease;
+}
+
+/* =========================
+LOGIN CENTER FIX
+========================= */
+
+.login{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:90%;
+    max-width:360px;
+    padding:25px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    box-shadow:0 0 35px rgba(255,0,100,0.3);
+    text-align:center;
+    display:none;
+    z-index:99999;
+}
+
+.login h2{
+    color:#ff99cc;
+    margin-bottom:15px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    border:none;
+    border-radius:12px;
+    outline:none;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(90deg,#ff0055,#ff66cc);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.forgot{
+    margin-top:10px;
+    color:#ffb3d9;
+    cursor:pointer;
+}
+
+/* =========================
+MAIN CONTENT
+========================= */
+
+.main{
+    display:none;
+    animation:fadeIn 2s ease;
+}
+
+/* HEADER */
+
+header{
+    text-align:center;
+    padding:60px 20px;
+}
+
+header h1{
+    font-size:55px;
+    color:#ff4d88;
+    text-shadow:0 0 40px #ff4d88;
+}
+
+.typing{
+    margin-top:15px;
+    color:#ffd6e7;
+    font-size:18px;
+}
+
+.countdown{
+    margin-top:10px;
+    font-size:20px;
+    color:#ff99cc;
+}
+
+/* =========================
+SECTIONS (CINEMA STYLE)
+========================= */
+
+section{
+    max-width:900px;
+    margin:auto;
+    padding:70px 20px;
+    text-align:center;
+    opacity:0;
+    transform:translateY(40px);
+    animation:scene 1.2s forwards;
+}
+
+section:nth-child(1){animation-delay:0.2s;}
+section:nth-child(2){animation-delay:0.4s;}
+section:nth-child(3){animation-delay:0.6s;}
+section:nth-child(4){animation-delay:0.8s;}
+
+h2{
+    color:#ff99cc;
+    font-size:30px;
+    margin-bottom:20px;
+    text-shadow:0 0 15px pink;
+}
+
+/* POSTER STYLE */
+
+.poster{
+    width:100%;
+    border-radius:25px;
+    margin:25px 0;
+    box-shadow:0 0 50px rgba(255,0,120,0.4);
+    border:2px solid rgba(255,255,255,0.08);
+}
+
+/* STORY BOX */
+
+.story{
+    background:rgba(255,255,255,0.05);
+    padding:25px;
+    border-radius:20px;
+    text-align:left;
+    line-height:2;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+/* =========================
+HEARTS (REDUCED CLEAN)
+========================= */
+
+.heart{
+    position:fixed;
+    top:-10%;
+    color:#ff3366;
+    animation:fall linear infinite;
+    z-index:999;
+}
+
+/* FLOAT TEXT (SOFT) */
+
+.floatText{
+    position:fixed;
+    top:-10%;
+    color:#ff99cc;
+    opacity:0.7;
+    animation:fall linear infinite;
+}
+
+/* =========================
+ANIMATIONS
+========================= */
+
+@keyframes fall{
+    to{transform:translateY(110vh);}
+}
+
+@keyframes zoom{
+    from{transform:scale(1.2); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+@keyframes scene{
+    to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+<img src="together.jpg">
+<h1>Denis ❤️ Jackline Forever 💖</h1>
+</div>
+
+<!-- LOGIN -->
+<div class="login" id="loginBox">
+
+<h2>💖 Love Login</h2>
+
+<input type="text" id="user" placeholder="Username">
+<input type="password" id="pass" placeholder="Password">
+
+<button onclick="login()">INGIA ❤️</button>
+
+<div class="forgot" onclick="forgotPass()">Forgot Password?</div>
+
+</div>
+
+<!-- MAIN -->
+<div class="main" id="main">
+
+<header>
+<h1>Denis ❤️ Jackline</h1>
+<div class="typing" id="typing"></div>
+<div class="countdown" id="countdown"></div>
+</header>
+
+<!-- STORY 1 -->
+<section>
+<h2>🌹 Mwanzo wa Mapenzi Yetu</h2>
+<img src="together.jpg" class="poster">
+<div class="story">
+Jackline… siku nilipokutana na wewe moyo wangu ulibadilika milele ❤️
+Kila tabasamu lako liliniambia hii ni love ya kweli 💖
+</div>
+</section>
+
+<!-- STORY 2 -->
+<section>
+<h2>💖 Safari Yetu</h2>
+<img src="jackline.jpg" class="poster">
+<div class="story">
+Tulipitia furaha na changamoto, lakini hatukuwahi kuachana 💞
+Upendo wetu ulizidi kuwa imara kila siku ❤️
+</div>
+</section>
+
+<!-- STORY 3 -->
+<section>
+<h2>🔥 Upendo Wangu</h2>
+<img src="denis.jpg" class="poster">
+<div class="story">
+Nakupenda kuliko maneno, kuliko dunia, kuliko kila kitu 💍
+Wewe ni moyo wangu ❤️
+</div>
+</section>
+
+<!-- STORY 4 -->
+<section>
+<h2>💍 Milele Yetu</h2>
+<img src="together.jpg" class="poster">
+<div class="story">
+Denis ❤️ Jackline = story ya milele isiyo na mwisho 💖
+Nitakupenda daima 💞
+</div>
+</section>
+
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8b8c2b7a5.mp3">
+</audio>
+
+<script>
+
+/* INTRO */
+setTimeout(()=>{
+document.getElementById("intro").style.display="none";
+document.getElementById("loginBox").style.display="block";
+},3500);
+
+/* LOGIN */
+function login(){
+
+let u=document.getElementById("user").value;
+let p=document.getElementById("pass").value;
+
+if(u==="JD FOREVER" && p==="@529jd"){
+
+document.getElementById("loginBox").style.display="none";
+document.getElementById("main").style.display="block";
+document.getElementById("music").play();
+typing();
+startEffects();
+
+}else{
+alert("Wrong login ❌");
+}
+
+}
+
+/* FORGOT PASSWORD */
+function forgotPass(){
+let code=prompt("Enter reset code:");
+if(code==="denis001"){
+alert("Password reset successful ❤️");
+}else{
+alert("Wrong code ❌");
+}
+}
+
+/* TYPING */
+let text="Welcome To Our Forever Love Story 💖";
+let i=0;
+
+function typing(){
+if(i<text.length){
+document.getElementById("typing").innerHTML += text.charAt(i);
+i++;
+setTimeout(typing,80);
+}
+}
+
+/* COUNTDOWN */
+setInterval(()=>{
+let now=new Date().getTime();
+let target=new Date("2030-01-01").getTime();
+let days=Math.floor((target-now)/(1000*60*60*24));
+document.getElementById("countdown").innerHTML="💍 Forever Countdown: "+days+" Days";
+},1000);
+
+/* HEARTS */
+function heart(){
+let h=document.createElement("div");
+h.classList.add("heart");
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=Math.random()*12+10+"px";
+h.style.animationDuration=Math.random()*6+5+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),9000);
+}
+
+/* FLOAT TEXT */
+function floatText(){
+let t=document.createElement("div");
+t.classList.add("floatText");
+
+let words=["LOVE ❤️","FOREVER 💖","SOULMATE 💍","DENIS ❤️ JACKLINE"];
+t.innerHTML=words[Math.floor(Math.random()*words.length)];
+
+t.style.left=Math.random()*100+"vw";
+t.style.fontSize=Math.random()*12+10+"px";
+t.style.animationDuration=Math.random()*7+5+"s";
+
+document.body.appendChild(t);
+setTimeout(()=>t.remove(),12000);
+}
+
+/* EFFECTS START */
+function startEffects(){
+setInterval(heart,1200);
+setInterval(floatText,2500);
+}
+
+</script>
+
+</body>
+</html>
